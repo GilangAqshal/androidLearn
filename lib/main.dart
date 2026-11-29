@@ -1,20 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/model/pasien.dart';
-import 'package:flutter_application_1/model/pegawai.dart';
-import 'package:flutter_application_1/ui/pasien_page.dart';
-import 'package:flutter_application_1/ui/pegawa_page.dart';
 
-import '/ui/poli_page.dart';
+import 'helpers/user_info.dart';
+import 'ui/beranda.dart';
+import 'ui/login.dart';
 
-void main() => runApp(MyApp());
+Future<void> main() async {
+  // Wajib dipanggil sebelum memakai plugin (shared_preferences) di main().
+  WidgetsFlutterBinding.ensureInitialized();
+  final String? token = await UserInfo().getToken();
+  runApp(MyApp(sudahLogin: token != null));
+}
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key, this.sudahLogin = false});
+
+  final bool sudahLogin;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Klinik APP',
       debugShowCheckedModeBanner: false,
-      home: PasienPage(),
+      home: sudahLogin ? const Beranda() : const Login(),
     );
   }
 }

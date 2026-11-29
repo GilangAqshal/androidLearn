@@ -1,5 +1,5 @@
 class Pegawai {
-  int? id;
+  String? id;
   String nip;
   String nama;
   String tanggalLahir;

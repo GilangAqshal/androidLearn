@@ -1,23 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../model/poli.dart';
-import 'poli_detail.dart';
 
 class PoliItem extends StatelessWidget {
-  final Poli poli;
+  const PoliItem({super.key, required this.poli, required this.onTap});
 
-  const PoliItem({super.key, required this.poli});
+  final Poli poli;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      child: Card(child: ListTile(title: Text("${poli.namaPoli}"))),
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => PoliDetail(poli: poli)),
-        );
-      },
+      onTap: onTap,
+      child: Card(child: ListTile(title: Text(poli.namaPoli))),
     );
   }
 }

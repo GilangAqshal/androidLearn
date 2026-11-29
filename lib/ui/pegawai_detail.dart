@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../model/pegawai.dart';
+import 'pegawai_update_form.dart';
 
 class PegawaiDetail extends StatefulWidget {
   final Pegawai pegawai;
@@ -16,52 +17,71 @@ class _PegawaiDetailState extends State<PegawaiDetail> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Detail Pegawai")),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 20),
-          Text(
-            "NIP : ${widget.pegawai.nip}",
-            style: const TextStyle(fontSize: 18),
-          ),
-          Text(
-            "Nama : ${widget.pegawai.nama}",
-            style: const TextStyle(fontSize: 18),
-          ),
-          Text(
-            "Tanggal Lahir : ${widget.pegawai.tanggalLahir}",
-            style: const TextStyle(fontSize: 18),
-          ),
-          Text(
-            "No. Telepon : ${widget.pegawai.nomorTelepon}",
-            style: const TextStyle(fontSize: 18),
-          ),
-          Text(
-            "Email : ${widget.pegawai.email}",
-            style: const TextStyle(fontSize: 18),
-          ),
-          Text(
-            "Password : ${widget.pegawai.password}",
-            style: const TextStyle(fontSize: 18),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-                child: const Text("Ubah"),
-              ),
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                child: const Text("Hapus"),
-              ),
-            ],
-          ),
-        ],
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "NIP : ${widget.pegawai.nip}",
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "Nama : ${widget.pegawai.nama}",
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "Tanggal Lahir : ${widget.pegawai.tanggalLahir}",
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "No Telepon : ${widget.pegawai.nomorTelepon}",
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "Email : ${widget.pegawai.email}",
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "Password : ${widget.pegawai.password}",
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [_tombolUbah(), _tombolHapus()],
+            ),
+          ],
+        ),
       ),
+    );
+  }
+
+  _tombolUbah() {
+    return ElevatedButton(
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => PegawaiUpdateForm(pegawai: widget.pegawai),
+          ),
+        );
+      },
+      style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+      child: const Text("Ubah"),
+    );
+  }
+
+  _tombolHapus() {
+    return ElevatedButton(
+      onPressed: () {},
+      style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+      child: const Text("Hapus"),
     );
   }
 }
